@@ -167,6 +167,7 @@ public sealed class CliApplication
                 return SuccessExitCode;
             }
 
+            var difficultyScores = new List<int?>();
             foreach (var item in selectedItems)
             {
                 if (item.IsLyrics)
@@ -177,7 +178,15 @@ public sealed class CliApplication
                 var song = firstArrangementSong is not null && item.Number == instrumentItems[0].Number
                     ? firstArrangementSong
                     : ImportArrangement(archive, item.Number);
-                WriteArrangementStatistics(standardOutput, item, song);
+                var statistics = WriteArrangementStatistics(standardOutput, item, song);
+                difficultyScores.Add(statistics.Difficulty.Score);
+            }
+
+            var availableScores = difficultyScores.Where(score => score.HasValue).Select(score => score!.Value).ToArray();
+            if (availableScores.Length > 0)
+            {
+                standardOutput.WriteLine();
+                standardOutput.WriteLine($"Overall estimated difficulty (mean of {availableScores.Length} displayed arrangements): {availableScores.Average():F0}/100");
             }
 
             return SuccessExitCode;
@@ -209,7 +218,7 @@ public sealed class CliApplication
     /// <param name="output">The statistics writer.</param>
     /// <param name="item">The selected archive item.</param>
     /// <param name="song">The imported arrangement.</param>
-    private static void WriteArrangementStatistics(TextWriter output, RocksmithArchiveItem item, Song song)
+    private static ArrangementStatistics WriteArrangementStatistics(TextWriter output, RocksmithArchiveItem item, Song song)
     {
         var statistics = ArrangementStatisticsCalculator.Calculate(song);
 
@@ -225,6 +234,20 @@ public sealed class CliApplication
         output.WriteLine($"Used strings: {(statistics.UsedStrings.Count == 0 ? "none" : string.Join(", ", statistics.UsedStrings))}");
         output.WriteLine($"Fret range: {(statistics.MinimumFret is null ? "unavailable" : $"{statistics.MinimumFret}–{statistics.MaximumFret}")}");
         output.WriteLine($"Length: {FormatDuration(statistics.Length)}");
+        WriteDifficultyStatistics(output, statistics.Difficulty);
+        return statistics;
+    }
+
+    /// <summary>Writes the estimated difficulty, its input measurements, and evidence limitation.</summary>
+    /// <param name="output">The statistics writer.</param>
+    /// <param name="difficulty">The calculated difficulty estimate.</param>
+    private static void WriteDifficultyStatistics(TextWriter output, DifficultyAssessment difficulty)
+    {
+        output.WriteLine($"Estimated difficulty: {(difficulty.Score is { } score ? $"{score}/100" : "unavailable")}");
+        output.WriteLine($"Difficulty confidence: {difficulty.Confidence} (heuristic; not validated against player ratings)");
+        output.WriteLine($"Difficulty inputs: {difficulty.EventsPerMinute:F1} events/min, {difficulty.ChordShare:P0} chord tones, " +
+            $"{difficulty.AverageChordTones:F1} tones/chord, {difficulty.FretRange} fret span, " +
+            $"{difficulty.AverageMovement:F1} average fret/string movement, {difficulty.TechniqueShare:P0} notes with techniques");
     }
 
     /// <summary>Formats a timeline duration as hours, minutes, seconds, and milliseconds.</summary>
