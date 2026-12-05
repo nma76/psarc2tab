@@ -110,6 +110,25 @@ and the terms for the specific build you install.
   WEM files. It does not include cover art or difficulty ladders; some technique
   details are not represented. Capo is taken from XML only and does not change
   fret positions.
+- `--stats` reports an estimated difficulty score from 0 to 100 for each
+  imported arrangement and the arithmetic mean for the arrangements shown.
+  The first-pass score gives weight to event density (25%), chord share (15%),
+  chord size (10%), fret span (15%), adjacent fret/string movement (20%), and
+  the share of standalone notes with modeled techniques (15%). Density is
+  events per minute using note events plus chord tones; component scales reach
+  their maximum at 60 events/minute, 50% chord tones, five extra chord tones,
+  24 frets of span, eight movement units, and 60% technique-bearing notes.
+  Each component is clamped to its scale and the weighted sum is rounded to an
+  integer. Overall difficulty is the unweighted mean of nonempty arrangement
+  scores; with `--arr`, it covers only the selected arrangement. This is a
+  provisional heuristic, not a player skill rating. Movement compares the mean
+  fret and string positions of consecutive timed events, grouping events at
+  the same timestamp; each string step counts as half a fret movement unit.
+  Confidence is shown as `low` because the weights and thresholds have not
+  been calibrated against player feedback. Timing gaps, actual bend/slide
+  sizes, fingering, and difficulty-ladder transitions are not represented, so
+  compare scores as a rough within-project signal rather than an objective
+  measure.
 - Heatmaps show counts by string and fret, not timing or recommended fingering.
 - Lyrics use the observed `*_vocals` entry naming. Mac SNG lyric parsing has
   synthetic test coverage only.

@@ -389,6 +389,9 @@ public sealed class CliApplicationTests
         Assert.Contains("Used strings: 2", output.StandardOutput);
         Assert.Contains("Fret range: 5–5", output.StandardOutput);
         Assert.Contains("Length: 00:01:01.500", output.StandardOutput);
+        Assert.Contains("Estimated difficulty:", output.StandardOutput);
+        Assert.Contains("Difficulty confidence: low", output.StandardOutput);
+        Assert.Contains("Overall estimated difficulty (mean of 1 displayed arrangements):", output.StandardOutput);
         Assert.Empty(output.StandardError);
         Assert.Single(Directory.GetFiles(directory.Path));
     }
@@ -411,6 +414,7 @@ public sealed class CliApplicationTests
         Assert.Contains("1. Lead", output.StandardOutput);
         Assert.Contains("Title: Test Song", output.StandardOutput);
         Assert.DoesNotContain("Title: Test Bass", output.StandardOutput);
+        Assert.Contains("Overall estimated difficulty (mean of 1 displayed arrangements):", output.StandardOutput);
         Assert.DoesNotContain("Artist: Test Artist", output.StandardOutput.Split("Arrangements", StringSplitOptions.None).Last());
         Assert.Empty(output.StandardError);
     }
