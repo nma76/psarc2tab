@@ -1157,13 +1157,16 @@ public sealed class CliApplication
           --in <path>        Input PSARC archive
           --out <path>       Output file (omit only to show a heatmap on screen)
           --list             List numbered arrangements and lyrics in the archive
-          --stats            Show archive and arrangement statistics without writing files
+          --stats            Show archive, arrangement, and estimated difficulty statistics
           --arr <n|all>      Select one item or all instrument arrangements (default: all)
           --format <name>    Output format: tab, midi, feedpak (beta), or heatmap (default: tab)
           --drums            Add a synthetic beat-based drum track (beta; requires --format midi)
           --batch <pattern>  Export all matching archives as separate .tab files
           --help             Show this help
           --version          Show version information
+
+        Statistics include a 0–100 difficulty estimate per nonempty arrangement and the
+        mean score for the arrangements shown. The estimate is a low-confidence heuristic.
 
         Heatmaps without --out are colored only in an interactive terminal. Set NO_COLOR
         to disable color; redirected output is plain UTF-8 text.

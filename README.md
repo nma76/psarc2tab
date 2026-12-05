@@ -65,8 +65,12 @@ Available formats are `tab`, `midi`, `heatmap`, and `feedpak`. Selecting a
 Lyrics entry exports an LRC file. MIDI combines all selected arrangements into
 one type-1 file; use `--drums` with `--format midi` to add an optional synthetic
 beat. Heatmaps can be printed to the terminal or saved as text. `--stats`
-reports archive details and per-arrangement note, technique, string, and fret
-statistics without creating an output file.
+reports archive details and per-arrangement note, technique, string, fret, and
+estimated-difficulty statistics without creating an output file. It also shows
+the mean difficulty score for the nonempty arrangements included in the report;
+`--arr <number>` limits that score to the selected arrangement. The score is a
+low-confidence heuristic, not a player skill rating; see Known limitations
+below for its measurements and scales.
 
 ## Requirements
 
