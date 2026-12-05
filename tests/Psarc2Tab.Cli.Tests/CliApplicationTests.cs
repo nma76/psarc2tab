@@ -22,6 +22,9 @@ public sealed class CliApplicationTests
         Assert.Contains("--in <path>", output.StandardOutput);
         Assert.Contains("--version", output.StandardOutput);
         Assert.Contains("--list", output.StandardOutput);
+        Assert.Contains("estimated difficulty statistics", output.StandardOutput);
+        Assert.Contains("mean score for the arrangements shown", output.StandardOutput);
+        Assert.Contains("low-confidence heuristic", output.StandardOutput);
         Assert.Contains("--arr <n|all>", output.StandardOutput);
         Assert.Contains("--arr all", output.StandardOutput);
         Assert.Contains("default: all", output.StandardOutput);
