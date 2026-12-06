@@ -59,8 +59,11 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
   gamla kommandon och identifierare inte ska ha alias eller wrapper.
 - [x] 10. Uppdatera installationsanvisningar för varje operativsystem, paketering,
   automatisering, exempelskript och eventuella namn på användarinställningar/sökvägar.
-- [ ] 11. Kontrollera licens- och upphovsrättstexter, tredjepartsmeddelanden,
-  interna dokumentationslänkar och projektbeskrivningen på GitHub.
+- [x] 11. Kontrollera licens- och upphovsrättstexter, tredjepartsmeddelanden,
+  interna dokumentationslänkar och projektbeskrivningen på GitHub. Inga
+  produktägda licens-/NOTICE-filer behövde namnändras, upstream-notiser är
+  oförändrade, och användaren har bekräftat att GitHub About-informationen är
+  korrekt samt att inga GitHub-funktioner verkar trasiga.
 - [x] 12. Slutlig sökning med `git grep -n -i -E
   'psarc2tab|Psarc2Tab|PSARC2TAB'` genom spårade filer. Inga oavsiktliga
   produktidentifierare återstår i källkod, tester, konfiguration eller
@@ -68,9 +71,12 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
   sluggen `nma76/psarc2tab`, README:s uppgraderingsavsnitt nämner gamla namn för
   migrering, och TODO/changelog/denna checklista innehåller historik och policy.
   Genererade `bin/obj`-filer har rensats före sökningen och återskapats efteråt.
-- [ ] 13. Bygg och kör relevanta tester, granska publicerbara paket för alla
-  stödda operativsystem och prova det nya kommandot i en ren miljö. Uppdatera
-  changelog och gör namnbytet enligt branchrutinen.
+- [ ] 13. Release-build och tester passerar lokalt och användaren har bekräftat
+  Debug-/Release-byggen, `dotnet test` och CI. Alla fyra RID-paket har skapats,
+  linux-arm64 kördes lokalt och paket/checksummor har granskats. Changelog är
+  uppdaterad. En CI-matris med native publicerings-smoke-tester för samtliga
+  fyra RIDs har nu lagts till; publicera grenen och invänta gröna jobb innan
+  namnbytet mergas och `v3.0.0` släpps.
 
 ## Att tänka på
 

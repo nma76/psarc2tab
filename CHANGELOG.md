@@ -6,6 +6,28 @@ the preceding version tag.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-06
+
+### Added
+
+- Show a low-confidence 0–100 difficulty estimate for each nonempty arrangement
+  and the mean score for the arrangements included in `--stats` output.
+
+### Changed
+
+- Rename the application and command to PsarcKit / `psarckit`, including project
+  files, assemblies, namespaces, release artifacts, and the decoder setting
+  `PSARCKIT_VGMSTREAM`. The old command, identifiers, and setting are not kept
+  as compatibility aliases. The GitHub repository URL remains unchanged.
+
+## [2.1.0] - 2026-11-22
+
+### Documentation
+
+- Document how to configure the external `vgmstream-cli` executable for
+  Feedpak audio export. This changelog entry corrects the missing release note
+  for the existing `v2.1.0` tag; the tag itself is unchanged.
+
 ## [2.0.0] - 2026-11-11
 
 ### Added
