@@ -71,12 +71,11 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
   sluggen `nma76/psarc2tab`, README:s uppgraderingsavsnitt nämner gamla namn för
   migrering, och TODO/changelog/denna checklista innehåller historik och policy.
   Genererade `bin/obj`-filer har rensats före sökningen och återskapats efteråt.
-- [ ] 13. Release-build och tester passerar lokalt och användaren har bekräftat
-  Debug-/Release-byggen, `dotnet test` och CI. Alla fyra RID-paket har skapats,
-  linux-arm64 kördes lokalt och paket/checksummor har granskats. Changelog är
-  uppdaterad. En CI-matris med native publicerings-smoke-tester för samtliga
-  fyra RIDs har nu lagts till; publicera grenen och invänta gröna jobb innan
-  namnbytet mergas och `v3.0.0` släpps.
+- [x] 13. Release-build och tester passerade lokalt; användaren bekräftade
+  Debug-/Release-byggen, `dotnet test` och CI. Native publicerings-smoke-tester
+  passerade för alla fyra RID:ar. Changelog uppdaterades, namnbytesgrenen
+  mergades till `develop` och GitHub Release `v3.0.0` publicerades med alla
+  fyra plattformspaket och SHA-256-checksummor.
 
 ## Att tänka på
 
