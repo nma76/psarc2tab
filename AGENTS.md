@@ -2,7 +2,7 @@
 
 ## Project purpose
 
-Build `psarc2tab`, a cross-platform command-line application that reads
+Build `psarckit`, a cross-platform command-line application that reads
 Rocksmith-style PSARC archives, extracts and interprets relevant
 song/arrangement data, and writes guitar tablature.
 
@@ -13,7 +13,7 @@ GUI** unless explicitly requested.
 Example intended usage:
 
 ``` text
-psarc2tab --in song_p.psarc --out song.tab
+psarckit --in song_p.psarc --out song.tab
 ```
 
 The exact input formats, archive variants, and output tablature syntax
@@ -42,17 +42,17 @@ projects unless implementation evidence justifies a change:
 
 ``` text
 src/
-  Psarc2Tab.Domain/
-  Psarc2Tab.Application/
-  Psarc2Tab.Formats.PSARC/
-  Psarc2Tab.Formats.Rocksmith/
-  Psarc2Tab.Tablature/
-  Psarc2Tab.Cli/
+  PsarcKit.Domain/
+  PsarcKit.Application/
+  PsarcKit.Formats.PSARC/
+  PsarcKit.Formats.Rocksmith/
+  PsarcKit.Tablature/
+  PsarcKit.Cli/
 tests/
-  Psarc2Tab.Domain.Tests/
-  Psarc2Tab.PSARC.Tests/
-  Psarc2Tab.Rocksmith.Tests/
-  Psarc2Tab.Application.Tests/
+  PsarcKit.Domain.Tests/
+  PsarcKit.PSARC.Tests/
+  PsarcKit.Rocksmith.Tests/
+  PsarcKit.Application.Tests/
 ```
 
 Responsibilities:
@@ -160,7 +160,7 @@ readers, and tablature writers.
 The initial command shape is:
 
 ``` text
-psarc2tab --in <input.psarc> --out <output.tab>
+psarckit --in <input.psarc> --out <output.tab>
 ```
 
 Requirements:

@@ -9,13 +9,13 @@
   <circle cx="1090" cy="70" r="142" fill="#5dd7b1" opacity=".08"/>
   <text x="66" y="84" fill="#83b6a9" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">BATCH TAB EXPORT</text>
   <text x="66" y="130" fill="#f1f6fc" font-family="Arial, sans-serif" font-size="31" font-weight="700">A folder of archives, ready-to-practice tabs.</text>
-  <text x="66" y="164" fill="#a8b8cb" font-family="Arial, sans-serif" font-size="17">Match the files you want. psarc2tab handles the arrangements in each archive.</text>
+  <text x="66" y="164" fill="#a8b8cb" font-family="Arial, sans-serif" font-size="17">Match the files you want. psarckit handles the arrangements in each archive.</text>
   <g filter="url(#shadow)">
     <rect x="66" y="204" width="1068" height="110" rx="16" fill="#0d151c" stroke="#314154" stroke-width="2"/>
     <circle cx="94" cy="233" r="6" fill="#ff6b6b"/><circle cx="115" cy="233" r="6" fill="#f6bd4f"/><circle cx="136" cy="233" r="6" fill="#45d483"/>
   </g>
   <text x="92" y="273" fill="#61e6b2" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="16">$</text>
-  <text x="115" y="273" fill="#d8e2ed" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="16">psarc2tab --in archives --batch "*_p.psarc" --out tabs</text>
+  <text x="115" y="273" fill="#d8e2ed" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="16">psarckit --in archives --batch "*_p.psarc" --out tabs</text>
   <g font-family="Arial, sans-serif">
     <text x="80" y="369" fill="#9eb0c3" font-size="14" font-weight="700" letter-spacing="1">INPUT FILES</text>
     <text x="662" y="369" fill="#9eb0c3" font-size="14" font-weight="700" letter-spacing="1">OUTPUT TAB FILES</text>

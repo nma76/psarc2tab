@@ -1,4 +1,4 @@
-# psarc2tab
+# psarckit
 
 [![CI](https://github.com/nma76/psarc2tab/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/nma76/psarc2tab/actions/workflows/ci.yml)
 [![Release](https://github.com/nma76/psarc2tab/actions/workflows/release.yml/badge.svg)](https://github.com/nma76/psarc2tab/actions/workflows/release.yml)
@@ -34,22 +34,22 @@ source as described under [Development](#development).
 
 ```sh
 # List arrangements, then export all supported instrument arrangements
-psarc2tab --in song_p.psarc --list
-psarc2tab --in song_p.psarc --out song.tab
+psarckit --in song_p.psarc --list
+psarckit --in song_p.psarc --out song.tab
 
 # Export one arrangement, MIDI, lyrics, or a heatmap
-psarc2tab --in song_p.psarc --out lead.tab --arr 1
-psarc2tab --in song_p.psarc --out song.mid --format midi
-psarc2tab --in song_p.psarc --out lyrics.lrc --arr 4
-psarc2tab --in song_p.psarc --format heatmap
+psarckit --in song_p.psarc --out lead.tab --arr 1
+psarckit --in song_p.psarc --out song.mid --format midi
+psarckit --in song_p.psarc --out lyrics.lrc --arr 4
+psarckit --in song_p.psarc --format heatmap
 
 # Inspect archive and arrangement statistics; batch-export tabs
-psarc2tab --in song_p.psarc --stats
-psarc2tab --in archives --batch "*_p.psarc" --out tabs
+psarckit --in song_p.psarc --stats
+psarckit --in archives --batch "*_p.psarc" --out tabs
 
 # Export a beta Feedpak package (requires vgmstream-cli; see Requirements)
-psarc2tab --in song_p.psarc --out song.feedpak --format feedpak
-psarc2tab --help
+psarckit --in song_p.psarc --out song.feedpak --format feedpak
+psarckit --help
 ```
 
 By default, export includes every supported Lead, Rhythm, and Bass arrangement;
@@ -60,6 +60,14 @@ name and adds instrument suffixes, for example `song-lead.tab` and
 `song-bass.tab`. Existing files are never overwritten. Batch patterns match
 filenames in the input directory only; `*` matches any sequence and `?` one
 character. Batch export currently supports tabs only.
+
+## Upgrade to 3.0
+
+The product and executable are now named PsarcKit and `psarckit`. Update
+scripts, launch configurations, and project references that use `psarc2tab` or
+`Psarc2Tab`; there is no compatibility command or namespace alias. The
+`PSARC2TAB_VGMSTREAM` setting has been renamed to `PSARCKIT_VGMSTREAM`. Archive
+and export formats are unchanged by this rename.
 
 Available formats are `tab`, `midi`, `heatmap`, and `feedpak`. Selecting a
 Lyrics entry exports an LRC file. MIDI combines all selected arrangements into
@@ -80,22 +88,22 @@ Released platform packages are self-contained and do not require a separate
 Only beta Feedpak export needs the external `vgmstream-cli` decoder, built with
 Wwise Vorbis (`libvorbis`) support. Get platform builds from the
 [official vgmstream releases](https://github.com/vgmstream/vgmstream-releases/releases).
-The executable must be on `PATH`, or set `PSARC2TAB_VGMSTREAM` to its full path.
-For example, set the variable in the terminal before running psarc2tab:
+The executable must be on `PATH`, or set `PSARCKIT_VGMSTREAM` to its full path.
+For example, set the variable in the terminal before running psarckit:
 
 ```sh
 # macOS / Linux
-export PSARC2TAB_VGMSTREAM="/path/to/vgmstream-cli"
+export PSARCKIT_VGMSTREAM="/path/to/vgmstream-cli"
 ```
 
 ```powershell
 # Windows PowerShell
-$env:PSARC2TAB_VGMSTREAM = "C:\path\to\vgmstream-cli.exe"
+$env:PSARCKIT_VGMSTREAM = "C:\path\to\vgmstream-cli.exe"
 ```
 
 If no suitable build is available, see the upstream
 [build guide](https://github.com/vgmstream/vgmstream/blob/master/doc/BUILD.md).
-The decoder is not bundled with psarc2tab. See its
+The decoder is not bundled with psarckit. See its
 [license notice](https://github.com/vgmstream/vgmstream/blob/master/COPYING)
 and the terms for the specific build you install.
 
@@ -142,8 +150,8 @@ For confirmed format observations and remaining questions, see
 ## Development
 
 ```sh
-dotnet build Psarc2Tab.slnx
-dotnet test Psarc2Tab.slnx
+dotnet build PsarcKit.slnx
+dotnet test PsarcKit.slnx
 ```
 
 Pushes to `develop` run the Release build and full test suite. Stable semantic

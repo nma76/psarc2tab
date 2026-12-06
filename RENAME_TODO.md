@@ -20,7 +20,8 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
 ## Föreslagen ordning
 
 - [x] 1. Besluta namn- och övergångspolicy: Produktnamnet är **PsarcKit**,
-  CLI-kommandot `psarckit`, och repo-slugen planeras bli `nma76/psarckit`.
+  CLI-kommandot `psarckit`, och GitHub-repo-slugen behålls tills vidare som
+  `nma76/psarc2tab` enligt användarens beslut.
   Användaren har beslutat att ingen bakåtkompatibilitet behövs: gamla CLI-
   kommandon, filer, assemblies, namespaces, package-ID:n och miljövariabler
   ska bytas och får inte behållas som alias. Byt `PSARC2TAB_VGMSTREAM` till
@@ -35,29 +36,38 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
   `PSARC2TAB_VGMSTREAM`, paket/artifact-prefixet `psarc2tab-` och GitHub-slugen
   `nma76/psarc2tab`. Historiska ändringsposter och själva migreringschecklistan
   behåller gamla namnet som historisk källa; aktiva produktinstruktioner byts.
-- [ ] 3. Byt GitHub-repo-namn i samordning med repoägaren. Kontrollera redirects,
-  kloner, remotes, länkar, badges, issue-/PR-länkar och externa integrationer.
-- [ ] 4. Byt solution-, projekt- och testprojektens namn samt fil-/katalognamn.
+- [x] 3. Användaren beslutade att GitHub-repo-slugen tills vidare ska vara
+  `nma76/psarc2tab`. Ändra inte GitHub-slug eller `origin`; behåll fungerande
+  länkar och badges under namnbytet. Återbesök endast om användaren senare ber
+  om ett separat repo-slugbyte.
+- [x] 4. Byt solution-, projekt- och testprojektens namn samt fil-/katalognamn.
   Uppdatera alla project references, solution-poster och CI-sökvägar.
-- [ ] 5. Byt kodens namespace, typer och interna produktidentifierare. Se över
+- [x] 5. Byt kodens namespace, typer och interna produktidentifierare. Se över
   assembly names, root namespace, package ID och eventuella metadata-ID:n.
-- [ ] 6. Byt det faktiska CLI-kommandot/binärnamnet för alla publicerade
+- [x] 6. Byt det faktiska CLI-kommandot/binärnamnet för alla publicerade
   plattformar. Kontrollera executable name, apphost, publish-artifacts,
-  self-contained paket och eventuella paket-/installationsskript.
-- [ ] 7. Uppdatera CLI-hjälp, versionsutskrift, felmeddelanden, miljövariabler
-  (till exempel `PSARC2TAB_VGMSTREAM`), README, dokumentation och exempel.
-- [ ] 8. Uppdatera GitHub Actions, release-workflow, namn på byggartefakter,
+  self-contained paket och eventuella paket-/installationsskript. Alla fyra
+  release-RID:er publicerades lokalt under `/tmp` med apphost `psarckit` eller
+  `psarckit.exe`; linux-arm64 kördes och visade version/hjälp. Övriga exekverbara
+  filer kunde inte köras på värdplattformen och inväntar CI-smoke-test.
+- [x] 7. Uppdatera CLI-hjälp, versionsutskrift, felmeddelanden, miljövariabler
+  (nu `PSARCKIT_VGMSTREAM`), README, dokumentation och exempel.
+- [x] 8. Uppdatera GitHub Actions, release-workflow, namn på byggartefakter,
   release-texter, checksumfiler, badges och README-länkar.
-- [ ] 9. Bestäm releasehanteringen: låt gamla taggar och releaser ligga kvar;
-  använd den nya namngivningen framåt. Lägg vid behov till en övergångsanvisning
-  eller wrapper för det gamla kommandot.
-- [ ] 10. Uppdatera installationsanvisningar för varje operativsystem, paketering,
+- [x] 9. Bestäm releasehanteringen: låt gamla taggar och releaser ligga kvar;
+  använd `v3.0.0` och den nya namngivningen framåt. Användaren har beslutat att
+  gamla kommandon och identifierare inte ska ha alias eller wrapper.
+- [x] 10. Uppdatera installationsanvisningar för varje operativsystem, paketering,
   automatisering, exempelskript och eventuella namn på användarinställningar/sökvägar.
 - [ ] 11. Kontrollera licens- och upphovsrättstexter, tredjepartsmeddelanden,
   interna dokumentationslänkar och projektbeskrivningen på GitHub.
-- [ ] 12. Sök efter de gamla namnen i hela repot igen. Bekräfta att eventuella
-  kvarvarande träffar är avsiktliga, till exempel i migreringsanvisningar eller
-  äldre releasetaggar.
+- [x] 12. Slutlig sökning med `git grep -n -i -E
+  'psarc2tab|Psarc2Tab|PSARC2TAB'` genom spårade filer. Inga oavsiktliga
+  produktidentifierare återstår i källkod, tester, konfiguration eller
+  workflows. Kvarvarande träffar är avsiktliga: README:s GitHub-länkar behåller
+  sluggen `nma76/psarc2tab`, README:s uppgraderingsavsnitt nämner gamla namn för
+  migrering, och TODO/changelog/denna checklista innehåller historik och policy.
+  Genererade `bin/obj`-filer har rensats före sökningen och återskapats efteråt.
 - [ ] 13. Bygg och kör relevanta tester, granska publicerbara paket för alla
   stödda operativsystem och prova det nya kommandot i en ren miljö. Uppdatera
   changelog och gör namnbytet enligt branchrutinen.

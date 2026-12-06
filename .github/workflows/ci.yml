@@ -28,10 +28,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore Psarc2Tab.slnx
+        run: dotnet restore PsarcKit.slnx
 
       - name: Build solution
-        run: dotnet build Psarc2Tab.slnx --configuration Release --no-restore
+        run: dotnet build PsarcKit.slnx --configuration Release --no-restore
 
       - name: Run tests
-        run: dotnet test Psarc2Tab.slnx --configuration Release --no-build --no-restore
+        run: dotnet test PsarcKit.slnx --configuration Release --no-build --no-restore
