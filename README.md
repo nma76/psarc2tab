@@ -1,8 +1,8 @@
 # psarckit
 
-[![CI](https://github.com/nma76/psarc2tab/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/nma76/psarc2tab/actions/workflows/ci.yml)
-[![Release](https://github.com/nma76/psarc2tab/actions/workflows/release.yml/badge.svg)](https://github.com/nma76/psarc2tab/actions/workflows/release.yml)
-[![Downloads](https://img.shields.io/github/downloads/nma76/psarc2tab/latest/total)](https://github.com/nma76/psarc2tab/releases/latest)
+[![CI](https://github.com/nma76/psarckit/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/nma76/psarckit/actions/workflows/ci.yml)
+[![Release](https://github.com/nma76/psarckit/actions/workflows/release.yml/badge.svg)](https://github.com/nma76/psarckit/actions/workflows/release.yml)
+[![Downloads](https://img.shields.io/github/downloads/nma76/psarckit/latest/total)](https://github.com/nma76/psarckit/releases/latest)
 
 ## One Rocksmith archive. Tabs, MIDI, Feedpak (beta), and more.
 
@@ -29,7 +29,7 @@ Linux.
 ## Usage
 
 Download a ready-to-run package from
-[Releases](https://github.com/nma76/psarc2tab/releases/latest), or build from
+[Releases](https://github.com/nma76/psarckit/releases/latest), or build from
 source as described under [Development](#development).
 
 ```sh

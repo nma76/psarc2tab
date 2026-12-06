@@ -9,6 +9,9 @@ inmatningsformat.
 
 - **Produktnamn:** PsarcKit
 - **CLI-kommando:** `psarckit`
+- **GitHub-repo:** `nma76/psarckit` (bytt efter v3.0.0 enligt användarens
+  senare beslut; det ursprungliga beslutet var att behålla den gamla sluggen
+  tills vidare).
 - Namnet behåller kopplingen till PSARC och signalerar ett verktyg med flera
   funktioner. Det är kort och lätt att skriva. Programmet stöder även Feedpak;
   dokumentationen ska fortsätta ange formatstödet tydligt.
@@ -20,8 +23,9 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
 ## Föreslagen ordning
 
 - [x] 1. Besluta namn- och övergångspolicy: Produktnamnet är **PsarcKit**,
-  CLI-kommandot `psarckit`, och GitHub-repo-slugen behålls tills vidare som
-  `nma76/psarc2tab` enligt användarens beslut.
+  CLI-kommandot `psarckit`. Vid namnbytesplaneringen valde användaren att
+  tillfälligt behålla `nma76/psarc2tab`; efter v3.0.0 beslutade användaren att
+  byta repo till `nma76/psarckit`.
   Användaren har beslutat att ingen bakåtkompatibilitet behövs: gamla CLI-
   kommandon, filer, assemblies, namespaces, package-ID:n och miljövariabler
   ska bytas och får inte behållas som alias. Byt `PSARC2TAB_VGMSTREAM` till
@@ -36,10 +40,9 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
   `PSARC2TAB_VGMSTREAM`, paket/artifact-prefixet `psarc2tab-` och GitHub-slugen
   `nma76/psarc2tab`. Historiska ändringsposter och själva migreringschecklistan
   behåller gamla namnet som historisk källa; aktiva produktinstruktioner byts.
-- [x] 3. Användaren beslutade att GitHub-repo-slugen tills vidare ska vara
-  `nma76/psarc2tab`. Ändra inte GitHub-slug eller `origin`; behåll fungerande
-  länkar och badges under namnbytet. Återbesök endast om användaren senare ber
-  om ett separat repo-slugbyte.
+- [x] 3. Efter v3.0.0 bad användaren att byta den aktuella `origin`-adressen
+  till `git@github.com:nma76/psarckit.git` och uppdatera README-badges/länkar.
+  Den lokala remote-inställningen gäller alla grenar i checkouten.
 - [x] 4. Byt solution-, projekt- och testprojektens namn samt fil-/katalognamn.
   Uppdatera alla project references, solution-poster och CI-sökvägar.
 - [x] 5. Byt kodens namespace, typer och interna produktidentifierare. Se över
@@ -67,9 +70,9 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
 - [x] 12. Slutlig sökning med `git grep -n -i -E
   'psarc2tab|Psarc2Tab|PSARC2TAB'` genom spårade filer. Inga oavsiktliga
   produktidentifierare återstår i källkod, tester, konfiguration eller
-  workflows. Kvarvarande träffar är avsiktliga: README:s GitHub-länkar behåller
-  sluggen `nma76/psarc2tab`, README:s uppgraderingsavsnitt nämner gamla namn för
-  migrering, och TODO/changelog/denna checklista innehåller historik och policy.
+  workflows. Kvarvarande träffar är avsiktliga: README:s uppgraderingsavsnitt
+  nämner gamla namn för migrering, och TODO/changelog/denna checklista innehåller
+  historik och policy. Den nya repo-sluggen är `nma76/psarckit`.
   Genererade `bin/obj`-filer har rensats före sökningen och återskapats efteråt.
 - [x] 13. Release-build och tester passerade lokalt; användaren bekräftade
   Debug-/Release-byggen, `dotnet test` och CI. Native publicerings-smoke-tester
