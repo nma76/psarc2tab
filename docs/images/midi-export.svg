@@ -16,10 +16,10 @@
     <rect x="64" y="198" width="1072" height="182" rx="18" fill="url(#screen)" stroke="#314154" stroke-width="2"/>
     <path d="M82 198h1036a18 18 0 0 1 18 18v36H64v-36a18 18 0 0 1 18-18" fill="#202d3a"/>
     <circle cx="91" cy="226" r="6" fill="#ff6b6b"/><circle cx="112" cy="226" r="6" fill="#f6bd4f"/><circle cx="133" cy="226" r="6" fill="#45d483"/>
-    <text x="600" y="231" text-anchor="middle" fill="#9eafc0" font-family="Arial, sans-serif" font-size="13">terminal  —  psarc2tab</text>
+    <text x="600" y="231" text-anchor="middle" fill="#9eafc0" font-family="Arial, sans-serif" font-size="13">terminal  —  psarckit</text>
   </g>
   <g font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="16">
-    <text x="93" y="285" fill="#61e6b2">$</text><text x="115" y="285" fill="#d8e2ed">psarc2tab --in song_p.psarc --out song.mid --format midi --arr all</text>
+    <text x="93" y="285" fill="#61e6b2">$</text><text x="115" y="285" fill="#d8e2ed">psarckit --in song_p.psarc --out song.mid --format midi --arr all</text>
     <text x="93" y="328" fill="#61e6b2">✓</text><text x="115" y="328" fill="#d8e2ed">Wrote midi export to 'song.mid'.</text>
     <text x="93" y="356" fill="#8295a9" font-size="13">Existing files are protected. Beat and tempo data are used when available.</text>
   </g>

@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PsarcKit.Application/PsarcKit.Application.csproj" />
+    <Project Path="src/PsarcKit.Cli/PsarcKit.Cli.csproj" />
+    <Project Path="src/PsarcKit.Domain/PsarcKit.Domain.csproj" />
+    <Project Path="src/PsarcKit.Formats.PSARC/PsarcKit.Formats.PSARC.csproj" />
+    <Project Path="src/PsarcKit.Formats.Feedpak/PsarcKit.Formats.Feedpak.csproj" />
+    <Project Path="src/PsarcKit.Formats.Rocksmith/PsarcKit.Formats.Rocksmith.csproj" />
+    <Project Path="src/PsarcKit.Midi/PsarcKit.Midi.csproj" />
+    <Project Path="src/PsarcKit.Tablature/PsarcKit.Tablature.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PsarcKit.Application.Tests/PsarcKit.Application.Tests.csproj" />
+    <Project Path="tests/PsarcKit.Cli.Tests/PsarcKit.Cli.Tests.csproj" />
+    <Project Path="tests/PsarcKit.Domain.Tests/PsarcKit.Domain.Tests.csproj" />
+    <Project Path="tests/PsarcKit.PSARC.Tests/PsarcKit.PSARC.Tests.csproj" />
+    <Project Path="tests/PsarcKit.Rocksmith.Tests/PsarcKit.Rocksmith.Tests.csproj" />
+    <Project Path="tests/PsarcKit.Midi.Tests/PsarcKit.Midi.Tests.csproj" />
+    <Project Path="tests/PsarcKit.Tablature.Tests/PsarcKit.Tablature.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-  <title id="title">psarc2tab fretboard heatmap preview</title>
+  <title id="title">psarckit fretboard heatmap preview</title>
   <desc id="desc">A terminal window showing a fretboard-use heatmap for the Rhythm arrangement, including tuning, string positions and note frequency shading.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10192a"/><stop offset="1" stop-color="#1b2940"/></linearGradient>
@@ -16,10 +16,10 @@
     <rect x="64" y="198" width="1072" height="516" rx="18" fill="url(#screen)" stroke="#314154" stroke-width="2"/>
     <path d="M82 198h1036a18 18 0 0 1 18 18v36H64v-36a18 18 0 0 1 18-18" fill="#202d3a"/>
     <circle cx="91" cy="226" r="6" fill="#ff6b6b"/><circle cx="112" cy="226" r="6" fill="#f6bd4f"/><circle cx="133" cy="226" r="6" fill="#45d483"/>
-    <text x="600" y="231" text-anchor="middle" fill="#9eafc0" font-family="Arial, sans-serif" font-size="13">psarc2tab  —  preview</text>
+    <text x="600" y="231" text-anchor="middle" fill="#9eafc0" font-family="Arial, sans-serif" font-size="13">psarckit  —  preview</text>
   </g>
   <g font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15">
-    <text x="91" y="280" fill="#61e6b2">$</text><text x="111" y="280" fill="#d8e2ed">psarc2tab --in monkeywrench_p.psarc --format heatmap --arr 1</text>
+    <text x="91" y="280" fill="#61e6b2">$</text><text x="111" y="280" fill="#d8e2ed">psarckit --in monkeywrench_p.psarc --format heatmap --arr 1</text>
     <text x="91" y="315" fill="#e7eff8" font-size="17" font-weight="700">Fretboard heatmap (beta)</text>
     <text x="91" y="342" fill="#b9c7d6">Arrangement: Rhythm</text>
     <text x="91" y="367" fill="#8497aa" font-size="13">Tuning low → high: D2 A2 D3 G3 B3 E4   ·   strings shown high → low</text>

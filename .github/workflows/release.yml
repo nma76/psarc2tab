@@ -42,13 +42,13 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore Psarc2Tab.slnx
+        run: dotnet restore PsarcKit.slnx
 
       - name: Build solution
-        run: dotnet build Psarc2Tab.slnx --configuration Release --no-restore
+        run: dotnet build PsarcKit.slnx --configuration Release --no-restore
 
       - name: Run tests
-        run: dotnet test Psarc2Tab.slnx --configuration Release --no-build --no-restore
+        run: dotnet test PsarcKit.slnx --configuration Release --no-build --no-restore
 
   package:
     name: Package ${{ matrix.rid }}
@@ -87,7 +87,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore target runtime
-        run: dotnet restore src/Psarc2Tab.Cli/Psarc2Tab.Cli.csproj --runtime $env:RID
+        run: dotnet restore src/PsarcKit.Cli/PsarcKit.Cli.csproj --runtime $env:RID
         shell: pwsh
 
       - name: Publish self-contained single-file CLI
@@ -95,7 +95,7 @@ jobs:
         run: |
           $version = $env:RELEASE_TAG.Substring(1)
           $publishDirectory = Join-Path $env:RUNNER_TEMP 'publish'
-          dotnet publish src/Psarc2Tab.Cli/Psarc2Tab.Cli.csproj `
+          dotnet publish src/PsarcKit.Cli/PsarcKit.Cli.csproj `
             --configuration Release `
             --runtime $env:RID `
             --self-contained true `
@@ -114,7 +114,7 @@ jobs:
         shell: pwsh
         run: |
           $publishDirectory = Join-Path $env:RUNNER_TEMP 'publish'
-          $executableName = if ($env:RID.StartsWith('win-')) { 'Psarc2Tab.Cli.exe' } else { 'Psarc2Tab.Cli' }
+          $executableName = if ($env:RID.StartsWith('win-')) { 'psarckit.exe' } else { 'psarckit' }
           $executable = Join-Path $publishDirectory $executableName
           & $executable --version
           if ($LASTEXITCODE -ne 0) {
@@ -125,7 +125,7 @@ jobs:
         shell: pwsh
         run: |
           $publishDirectory = Join-Path $env:RUNNER_TEMP 'publish'
-          $packageName = "psarc2tab-$env:RELEASE_TAG-$env:RID.$env:PACKAGE_EXTENSION"
+          $packageName = "psarckit-$env:RELEASE_TAG-$env:RID.$env:PACKAGE_EXTENSION"
           $packagePath = Join-Path $env:RUNNER_TEMP $packageName
           if ($env:PACKAGE_EXTENSION -eq 'zip') {
             Compress-Archive -Path (Join-Path $publishDirectory '*') -DestinationPath $packagePath
@@ -141,7 +141,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.rid }}
-          path: ${{ runner.temp }}/psarc2tab-${{ github.ref_name }}-${{ matrix.rid }}.${{ matrix.extension }}
+          path: ${{ runner.temp }}/psarckit-${{ github.ref_name }}-${{ matrix.rid }}.${{ matrix.extension }}
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
@@ -165,7 +165,7 @@ jobs:
           merge-multiple: true
 
       - name: Create SHA-256 checksums
-        run: sha256sum psarc2tab-* > SHA256SUMS.txt
+        run: sha256sum psarckit-* > SHA256SUMS.txt
         working-directory: release-assets
 
       - name: Publish release assets
