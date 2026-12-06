@@ -19,8 +19,13 @@ domännamn eller paket. Välj ett stabilt produktnamn och ett CLI-kommando som
 
 ## Föreslagen ordning
 
-- [x] 1. Välj namn: PsarcKit. Besluta vid genomförandet om gamla kommandon,
-  namnrymder eller paketnamn ska finnas kvar som alias under en övergång.
+- [x] 1. Besluta namn- och övergångspolicy: Produktnamnet är **PsarcKit**,
+  CLI-kommandot `psarckit`, och repo-slugen planeras bli `nma76/psarckit`.
+  Användaren har beslutat att ingen bakåtkompatibilitet behövs: gamla CLI-
+  kommandon, filer, assemblies, namespaces, package-ID:n och miljövariabler
+  ska bytas och får inte behållas som alias. Byt `PSARC2TAB_VGMSTREAM` till
+  `PSARCKIT_VGMSTREAM`. Målversionen för namnbytet är `v3.0`; låt befintliga
+  tags och releases ligga kvar och uppdatera changelog före den nya taggen.
 - [ ] 2. Inventera alla gamla namn och identifierare: `rg -n -i 'psarc2tab|Psarc2Tab'`
   inklusive källkod, projektfiler, tester, dokumentation och byggskript.
 - [ ] 3. Byt GitHub-repo-namn i samordning med repoägaren. Kontrollera redirects,
